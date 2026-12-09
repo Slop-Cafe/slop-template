@@ -12,6 +12,11 @@ name: Déploiement
 on:
   push:
     branches: [main]
+    # A push that only touches the spec or the GitHub templates does not change the game.
+    paths-ignore:
+      - SPEC.md
+      - .github/ISSUE_TEMPLATE/**
+      - .github/pull_request_template.md
   workflow_dispatch:
 
 # One deploy at a time, in push order.

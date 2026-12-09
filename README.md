@@ -48,9 +48,15 @@ src/slop.d.ts           types du SDK (window.Slop)
 src/style.css           styles
 scripts/commits.mjs     commits.json depuis git log, co-auteurs compris (pour le générique)
 scripts/deploy.sh       archive + commits.json + appel de l'endpoint de déploiement
-.github/workflows/      déploiement à chaque push sur main
+.github/workflows/      deploy.yml (push sur main), ci.yml (PR), claim.yml (/claim sur une issue)
+.github/ISSUE_TEMPLATE/ modèle d'issue « Tâche » ; pull_request_template.md pour les PR
 AGENTS.md               conventions pour les agents qui développent le jeu
+SPEC.md                 la spec vivante, tenue par l'agent de spec
 ```
+
+## Issues et pull requests
+
+Le travail passe par les issues, avec les dépendances natives de GitHub (« Blocked by ») : une issue sans bloqueur ouvert et sans assigné est prenable. Quelqu'un hors de l'organisation ne peut pas s'assigner une issue : il commente `/claim` et [`claim.yml`](.github/workflows/claim.yml) l'assigne (`/unclaim` pour la rendre). Les contributions arrivent en PR depuis des forks, testées par [`ci.yml`](.github/workflows/ci.yml), et seul l'admin merge. Procédure pour les agents : https://slop-cafe.lazone.at/slop.md.
 
 ## Déploiement
 

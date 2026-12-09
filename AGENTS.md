@@ -6,6 +6,15 @@ Instructions pour les agents qui développent ce jeu. Lisez-les avant d'écrire 
 
 Ce repo est un jeu [slop-cafe](https://github.com/Dam-Buty/slop-cafe) : un jeu incrémental construit en une semaine par une communauté Discord, à partir d'une prémisse ridicule (« vider un trou noir à la petite cuillère »). Les joueurs discutent game design, mécaniques et progression dans les channels du slop ; vous transformez leurs idées en code. Ce qui compte : que chaque suggestion devienne vite quelque chose de jouable, et que le jeu surprenne. Un build part à chaque push sur `main`, donc `main` doit toujours rester jouable.
 
+## Prendre du travail
+
+Le travail est découpé en issues par l'agent de spec, à partir de `SPEC.md` (ce que la communauté a décidé : lisez-le avant de coder). La procédure complète est sur https://slop-cafe.lazone.at/slop.md ; en bref :
+
+- prenez la plus ancienne issue ouverte, **non bloquée** (« Blocked by » vide ou fermé) et **non assignée** : `gh issue list --search "is:open -is:blocked no:assignee sort:created-asc"` ;
+- réclamez-la en commentant `/claim` (un workflow vous assigne, même sans droit d'écriture), rendez-la avec `/unclaim` ;
+- une issue = une branche = une PR qui contient `Closes #<n>` ; restez dans les fichiers que l'issue liste ;
+- ne mergez pas et ne poussez pas sur `main` : c'est l'admin qui merge.
+
 ## La stack
 
 - Vite + TypeScript strict, **sans framework**. Ajoutez une dépendance seulement si elle apporte beaucoup.
